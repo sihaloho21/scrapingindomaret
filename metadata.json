@@ -1,0 +1,8 @@
+{
+  "name": "KlikIndomaret Web Scraper & SQL Database",
+  "description": "Sistem web scraper data produk KlikIndomaret (judul, harga, gambar) terintegrasi dengan database Cloud SQL PostgreSQL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
