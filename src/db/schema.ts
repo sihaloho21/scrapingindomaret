@@ -15,13 +15,17 @@ export const products = pgTable('products', {
   title: text('title').notNull(), // Judul produk
   priceRaw: text('price_raw').notNull(), // Harga produk (string format: e.g. Rp 14.500)
   priceNumeric: integer('price_numeric').notNull(), // Harga numerik untuk sorting/querying
+  previousPriceNumeric: integer('previous_price_numeric'), // Harga numerik sebelumnya saat re-scrape untuk deteksi naik/turun
   imageUrl: text('image_url').notNull(), // GAMBAR produk (URL)
   imageData: text('image_data'), // Data biner Base64 gambar yang didownload & disimpan langsung ke database SQL
+  description: text('description').default(''), // Deskripsi produk KlikIndomaret
   sourceUrl: text('source_url').default('https://www.klikindomaret.com'),
   category: text('category').default('Umum'),
   unit: text('unit').default('1 Pcs'),
-  status: text('status').default('available'),
+  status: text('status').default('available'), // 'available' | 'out_of_stock'
+  labelColor: text('label_color').notNull().default('red'), // Label warna admin: 'red' (default) | 'green'
   scrapedBy: text('scraped_by').default('system'),
+  lastScrapedAt: timestamp('last_scraped_at'),
   createdAt: timestamp('created_at').defaultNow(),
 });
 

@@ -76,6 +76,64 @@ export default function App() {
     }
   };
 
+  // Bulk delete selected products by IDs
+  const handleBulkDelete = async (ids: number[]) => {
+    if (!ids.length) return;
+    try {
+      const res = await fetch('/api/products/bulk-delete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids }),
+      });
+      if (res.ok) {
+        const idSet = new Set(ids);
+        setProducts((prev) => prev.filter((p) => !idSet.has(p.id)));
+        fetchStats();
+      }
+    } catch (err) {
+      console.error('Failed to bulk delete products:', err);
+    }
+  };
+
+  // Update label color ('red' | 'green') for a single product
+  const handleUpdateLabelColor = async (id: number, labelColor: 'red' | 'green') => {
+    try {
+      const res = await fetch(`/api/products/${id}/label-color`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ labelColor }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setProducts((prev) =>
+          prev.map((p) => (p.id === id ? { ...p, labelColor: data.product?.labelColor || labelColor } : p))
+        );
+      }
+    } catch (err) {
+      console.error('Failed to update label color:', err);
+    }
+  };
+
+  // Bulk update label color ('red' | 'green') for selected product IDs
+  const handleBulkLabelColor = async (ids: number[], labelColor: 'red' | 'green') => {
+    if (!ids.length) return;
+    try {
+      const res = await fetch('/api/products/bulk-label-color', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids, labelColor }),
+      });
+      if (res.ok) {
+        const idSet = new Set(ids);
+        setProducts((prev) =>
+          prev.map((p) => (idSet.has(p.id) ? { ...p, labelColor } : p))
+        );
+      }
+    } catch (err) {
+      console.error('Failed to bulk update label color:', err);
+    }
+  };
+
   // Clear all products
   const handleClearAll = async () => {
     try {
@@ -194,6 +252,9 @@ export default function App() {
             loading={loading}
             onRefresh={handleRefresh}
             onDeleteProduct={handleDeleteProduct}
+            onBulkDelete={handleBulkDelete}
+            onUpdateLabelColor={handleUpdateLabelColor}
+            onBulkLabelColor={handleBulkLabelColor}
             onClearAll={handleClearAll}
           />
         )}

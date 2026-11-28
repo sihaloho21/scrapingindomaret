@@ -67,12 +67,24 @@ export const LogsAndSchema: React.FC = () => {
                 <span className="text-slate-500">INTEGER (Nilai IDR)</span>
               </div>
               <div className="flex justify-between items-center text-slate-300">
+                <span className="font-semibold text-amber-300">previous_price_numeric</span>
+                <span className="text-slate-500">INTEGER (Harga Sebelumnya)</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300">
                 <span className="font-semibold text-white">image_url</span>
                 <span className="text-slate-500">TEXT (URL Gambar)</span>
               </div>
               <div className="flex justify-between items-center text-slate-300">
                 <span className="font-semibold text-emerald-400">image_data</span>
                 <span className="text-emerald-400/80">TEXT (BLOB Base64 Gambar di SQL)</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300">
+                <span className="font-semibold text-white">description</span>
+                <span className="text-slate-500">TEXT (Deskripsi Produk)</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300">
+                <span className="font-semibold text-white">label_color</span>
+                <span className="text-slate-500">TEXT (&apos;red&apos; | &apos;green&apos;)</span>
               </div>
               <div className="flex justify-between items-center text-slate-300">
                 <span>source_url</span>
@@ -85,6 +97,14 @@ export const LogsAndSchema: React.FC = () => {
               <div className="flex justify-between items-center text-slate-300">
                 <span>unit</span>
                 <span className="text-slate-500">TEXT</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300">
+                <span>status</span>
+                <span className="text-slate-500">TEXT (available | out_of_stock)</span>
+              </div>
+              <div className="flex justify-between items-center text-slate-300">
+                <span>last_scraped_at</span>
+                <span className="text-slate-500">TIMESTAMP</span>
               </div>
               <div className="flex justify-between items-center text-slate-300">
                 <span>created_at</span>

@@ -9,54 +9,57 @@ interface HtmlParserTabProps {
 }
 
 const SAMPLE_KLIKINDOMARET_HTML = `
-<!-- Contoh HTML Cuplikan Halaman Produk KlikIndomaret -->
+<!-- Contoh HTML Cuplikan Halaman Produk KlikIndomaret (data-src, _next/image, dan atribut kosong) -->
 <div class="product-collection">
-  <div class="wr-item" data-product-id="10001096">
+  <div class="wr-item" data-product-id="20129841">
     <div class="item-img">
-      <a href="/product/indomie-goreng-spesial-85g">
-        <img src="https://assets.klikindomaret.com/share/10001096/10001096_1.jpg" alt="Indomie Mi Goreng Spesial Plus 85g" class="product-img" />
+      <a href="/product/indomaret-mi-goreng-pedas-cup-92g">
+        <img class="lazy product-img"
+             data-src="https://cdn-klik.klikindomaret.com/klik-catalog/product/20129841_meta.jpg"
+             src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+             alt="Indomaret Mi Goreng Pedas Cup 92g" />
       </a>
     </div>
     <div class="item-title">
-      <a href="/product/indomie-goreng-spesial-85g" class="title-product">
-        Indomie Mi Goreng Spesial Plus 85g
+      <a href="/product/indomaret-mi-goreng-pedas-cup-92g" class="title-product">
+        Indomaret Mi Goreng Pedas Cup 92g
       </a>
     </div>
     <div class="item-price">
-      <span class="price-product">Rp 3.200</span>
-      <span class="normal-price">Rp 3.500</span>
+      <span class="price-product">Rp 5.200</span>
     </div>
   </div>
 
-  <div class="wr-item" data-product-id="20002575">
+  <div class="wr-item" data-product-id="20129831">
     <div class="item-img">
-      <a href="/product/bimoli-minyak-goreng-pouch-2l">
-        <img src="https://assets.klikindomaret.com/share/20002575/20002575_1.jpg" alt="Bimoli Minyak Goreng Spesial Pouch 2L" class="product-img" />
+      <a href="/product/indomaret-minyak-goreng-pouch-2l">
+        <img src="/_next/image?url=https%3A%2F%2Fcdn-klik.klikindomaret.com%2Fklik-catalog%2Fproduct%2F20129831_thumb.jpg&w=640&q=75"
+             alt="Indomaret Minyak Goreng Pouch 2L" class="product-img" />
       </a>
     </div>
     <div class="item-title">
-      <a href="/product/bimoli-minyak-goreng-pouch-2l" class="title-product">
-        Bimoli Minyak Goreng Spesial Pouch 2L
+      <a href="/product/indomaret-minyak-goreng-pouch-2l" class="title-product">
+        Indomaret Minyak Goreng Pouch 2L
       </a>
     </div>
     <div class="item-price">
-      <span class="price-product">Rp 34.900</span>
+      <span class="price-product">Rp 34.500</span>
     </div>
   </div>
 
-  <div class="wr-item" data-product-id="10034440">
+  <div class="wr-item" data-product-id="20142940">
     <div class="item-img">
-      <a href="/product/ultra-milk-uht-cokelat-1000ml">
-        <img src="https://assets.klikindomaret.com/share/10034440/10034440_1.jpg" alt="Ultra Milk Susu UHT Cokelat 1000ml" class="product-img" />
+      <a href="/product/indomaret-air-mineral-600ml">
+        <img data-src="" src="" alt="Indomaret Air Mineral Botol 600ml" class="product-img" />
       </a>
     </div>
     <div class="item-title">
-      <a href="/product/ultra-milk-uht-cokelat-1000ml" class="title-product">
-        Ultra Milk Susu UHT Cokelat 1000ml
+      <a href="/product/indomaret-air-mineral-600ml" class="title-product">
+        Indomaret Air Mineral Botol 600ml
       </a>
     </div>
     <div class="item-price">
-      <span class="price-product">Rp 19.800</span>
+      <span class="price-product">Rp 3.000</span>
     </div>
   </div>
 </div>
@@ -263,11 +266,15 @@ export const HtmlParserTab: React.FC<HtmlParserTabProps> = ({ onSuccess, onNavig
               >
                 <div className="w-16 h-16 bg-white rounded-lg p-1.5 flex items-center justify-center shrink-0 overflow-hidden relative border border-slate-700">
                   <img
-                    src={p.imageData || p.imageUrl}
+                    src={p.imageData || p.imageUrl || `/api/products/${p.id}/image`}
                     alt={p.title}
                     className="max-h-full max-w-full object-contain"
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = 'https://assets.klikindomaret.com/promotions/default-product.png';
+                      const img = e.target as HTMLImageElement;
+                      if (!img.dataset.fallbackAttempted) {
+                        img.dataset.fallbackAttempted = 'true';
+                        img.src = `/api/products/${p.id}/image`;
+                      }
                     }}
                   />
                   {p.imageData && (
@@ -280,6 +287,9 @@ export const HtmlParserTab: React.FC<HtmlParserTabProps> = ({ onSuccess, onNavig
                   <span className="text-[10px] text-slate-400 block font-mono">ID #{p.id} • {p.category}</span>
                   <h5 className="text-xs font-bold text-white truncate" title={p.title}>{p.title}</h5>
                   <div className="text-xs font-extrabold text-amber-300">{p.priceRaw}</div>
+                  {p.description && (
+                    <p className="text-[11px] text-slate-400 line-clamp-2 leading-snug">{p.description}</p>
+                  )}
                 </div>
               </div>
             ))}
